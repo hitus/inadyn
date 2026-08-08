@@ -107,11 +107,11 @@ typedef struct {
 
 typedef struct {
 	int            force_addr_update;
-	int            ip_has_changed;
+	int            ip_has_changed;		// get_address() -> check_alias_update_table()
 	char           address[MAX_ADDRESS_LEN];
 
 	char           name[SERVER_NAME_LEN];
-	int            update_required;
+	int            update_required;		// check_alias_update_table() -> update_alias_table()
 	time_t         last_update;
 } ddns_alias_t;
 

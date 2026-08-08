@@ -591,14 +591,11 @@ static int check_alias_update_table(ddns_t *ctx)
  *     standard update interval!
  */
 			override = time_to_check(ctx, alias);
-			if (!alias->ip_has_changed && !override) {
-				alias->update_required = 0;
-				continue;
+			if (alias->ip_has_changed || override) {
+				alias->update_required = 1;
+				logit(LOG_NOTICE, "Update %s for alias %s, new IP# %s",
+				      override ? "forced" : "needed", alias->name, alias->address);
 			}
-
-			alias->update_required = 1;
-			logit(LOG_NOTICE, "Update %s for alias %s, new IP# %s",
-			      override ? "forced" : "needed", alias->name, alias->address);
 		}
 
 		info = conf_info_iterator(0);
